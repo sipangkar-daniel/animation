@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Core 3D Scene</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d1b2a;
+      font-family: "Segoe UI", "Trebuchet MS", "Noto Sans", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #webgl {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Box-free word-level focus-highlight captions in 9:16 safe zone */
+    #caption-layer {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 18.5%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: center;
+      pointer-events: none;
+      z-index: 11;
+    }
+    #caption-line {
+      font-size: 3.1vh;
+      line-height: 1.24;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 0.42vh rgba(8, 14, 24, 0.96);
+      text-shadow:
+        0 0.32vh 0.7vh rgba(4, 9, 16, 0.94),
+        0 0.12vh 0.2vh rgba(0, 0, 0, 0.96);
+    }
+    .cap-word {
+      display: inline-block;
+      margin: 0 0.52vh;
+      transform-origin: center bottom;
+    }
+    .cap-word.spoken {
+      color: #f4f7fb;
+    }
+    .cap-word.active {
+      color: #ffe066;
+      transform: scale(1.1);
+      -webkit-text-stroke: 0.45vh rgba(18, 16, 10, 0.98);
+    }
+    .cap-word.science.active {
+      color: #ffe066;
+    }
+    .cap-word.science.spoken {
+      color: #7ee8fa;
+    }
+    .cap-word.emphasis.spoken {
+      color: #ffd166;
+    }
+
+    /* Mandatory Channel Signature Title for Outro */
+    #outro-title {
+      position: absolute;
+      top: 6%;
+      left: 4%;
+      right: 4%;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 12;
+    }
+    #outro-title.visible {
+      opacity: 1;
+    }
+    #outro-main {
+      font-size: 5.8vh;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffe066;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 0.62vh #141a24;
+      text-shadow: 0 0.6vh 1.4vh rgba(0, 0, 0, 0.72);
+    }
+    #outro-sub {
+      margin-top: 0.5vh;
+      font-size: 1.95vh;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 0.3vh #141a24;
+      text-shadow: 0 0.3vh 0.8vh rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="webgl"></canvas>
+    <div id="outro-title">
+      <div id="outro-main">KEPROK ATUH!</div>
+      <div id="outro-sub"></div>
+    </div>
+    <div id="caption-layer">
+      <div id="caption-line"></div>
+    </div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

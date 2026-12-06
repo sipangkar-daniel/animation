@@ -27,19 +27,31 @@ Script `env.ps1` menambahkan `.bin\` dan `.npm-global\` ke `PATH` sesi PowerShel
 ```text
 D:\Project\animation\
 ├── env.ps1                        # Aktivator PATH & seluruh cache ke Drive D
+├── AGENTS.md                      # Instruksi cepat agent & default studio permanen
+├── STUDIO_BRAIN.md                # Memori permanen kualitas & aturan anti-revisi berulang
 ├── PIPELINE.md                    # Dokumen referensi utama studio ini
+├── studio_core\                   # Engine terpusat (shared web host, Three.js, TTS, Whisper, SFX, NVENC render)
+│   ├── config.json
+│   ├── server_util.py
+│   ├── generate_vo.py
+│   ├── build_captions.py
+│   ├── capture_keyframes.py
+│   ├── make_final_audio.py
+│   ├── render_final.py
+│   └── web\                       # Host HTML/JS/Post-processing bersama (Smart DOF bypass)
 ├── .bin\                          # Portable binaries: uv, uvx, yt-dlp, ffmpeg, ffprobe, ffplay
 ├── .npm-global\                   # Global npm portable: pnpm
 ├── .cache\                        # Redirected tmp, uv, pip, npm, pnpm, hf, torch, cargo-target
 ├── .agents\skills\                # Antigravity workspace skills (auto-discovered)
 ├── tools\repos\                   # Source repositories yang di-clone (--depth 1)
 └── projects\
-    └── _template\                 # Template standar per proyek animasi
-        ├── 01_script_audio\       # Naskah, dialogue sheet, voice clone & TTS WAV
-        ├── 02_storyboard_animatic\ # Referensi, shot list, storyboard, animatic MP4
-        ├── 03_characters_assets\  # Character sheet, mesh 3D/forma, rig, props
-        ├── 04_animation_render\   # Scene 2D/3D/AI, fframes, ComfyUI output
-        └── 05_exports\            # Render final MP4 & master audio mix
+    └── <id_proyek>\               # Cukup 3 file unik: project.json, scene/world.js, scene/timeline.js
+        ├── project.json
+        ├── scene\                 # world.js + timeline.js
+        ├── 01_script_audio\       # Output TTS WAV & audio_lock_timestamps.json
+        ├── 02_storyboard_animatic\ # Keyframe 1080p & storyboard_3d_contact_sheet.png
+        ├── 04_audio\              # sfx_bed.wav & final_master_audio_48k.wav (-14 LUFS)
+        └── 05_exports\            # Render final MP4 (1x) & final_contact_sheet.png
 ```
 
 ---
@@ -47,34 +59,42 @@ D:\Project\animation\
 ## 4. Checklist Status 15 Tools
 
 ### Layer A — Agent Skills & Director Logic (Terpasang)
-- [x] `grill-me` (`.agents/skills/grill-me`) — Wawancara & uji konsep di setiap gerbang Approval 1–4
+- [x] `grill-me` (`.agents/skills/grill-me`) — Wawancara & uji konsep
 - [x] `storytelling-skills` (`.agents/skills/storytelling-skills`) — Framework *The Attention Trap* (Stakes, Big Question, Head Fake, Re-Hook)
 - [x] `humanizer` (`.agents/skills/humanizer`) — Menghaluskan naskah & dialog agar alami
 - [x] `cinematic-skills` (`.agents/skills/shot-director`, `.agents/skills/still-to-film`) — Bahasa kamera, framing, lighting, dan transisi
-- [x] `open-3d-skills` (`.agents/skills/threejs-scene`, `alpha-cutout`, `cursor-rig`, `exploded-view`, `frame-capture`, `motion-assets`, `render-reel`, `scroll-film`, `site-check`) — Produksi 3D/animasi berbasis Three.js & browser capture 60fps
+- [x] `open-3d-skills` (`.agents/skills/threejs-scene`, `alpha-cutout`, `cursor-rig`, `exploded-view`, `frame-capture`, `motion-assets`, `render-reel`, `scroll-film`, `site-check`) — Produksi 3D/animasi berbasis Three.js & browser capture
 
 ### Layer B — CLI, Engine Rust & 2D Engine (Terpasang)
 - [x] `yt-dlp` (`.bin/yt-dlp.exe`) — Unduh referensi footage & audio (`yt-dlp <url>`)
-- [x] `scrapling` (`D4Vinci/Scrapling`, `tools/scrapling/.venv`, `.bin/scrapling.cmd`, `.agents/skills/scrapling`) — Adaptive web scraper + browser stealth (`scrapling --help`, `scrapling-mcp`)
-- [x] `CLI-Anything` (`HKUDS/CLI-Anything`, `.bin/cli-hub.exe`, `.agents/skills/cli-anything`) — Otomatisasi pengoperasian aplikasi & CLI (`cli-hub --help`, `cli-hub install <name>`)
-- [x] `forma` (`wrong-nebula/forma`, `.bin/forma.exe`, `.bin/forma-mcp.exe`, `.agents/skills/forma`) — Modeling 3D polyhedral pure-Rust + MCP server (`forma eval --out out.glb`, `forma-mcp`)
-- [x] `fframes` (`dmtrKovalenko/fframes`, `.bin/cargo-fframes.exe`, `.agents/skills/fframes-video`) — Rendering motion graphics 2D berbasis Rust/Skia/FFmpeg (`cargo-fframes new <project>`)
-- [x] `whiteboard-animation-vi` (`letuandat131/whiteboard-animation-vi`, `tools/repos/whiteboard-animation-vi/.venv`) — Animasi 2D whiteboard dengan PyTorch CUDA + `PyNvVideoCodec` NVENC (`D:\Project\animation\tools\repos\whiteboard-animation-vi\start.ps1`, opsional unduh model segmentasi via `.\.venv\Scripts\python.exe scripts\download_model.py`)
+- [x] `scrapling` (`D4Vinci/Scrapling`, `tools/scrapling/.venv`, `.bin/scrapling.cmd`, `.agents/skills/scrapling`) — Adaptive web scraper + browser stealth
+- [x] `CLI-Anything` (`HKUDS/CLI-Anything`, `.bin/cli-hub.exe`, `.agents/skills/cli-anything`) — Otomatisasi pengoperasian aplikasi & CLI
+- [x] `forma` (`wrong-nebula/forma`, `.bin/forma.exe`, `.bin/forma-mcp.exe`, `.agents/skills/forma`) — Modeling 3D polyhedral pure-Rust + MCP server
+- [x] `fframes` (`dmtrKovalenko/fframes`, `.bin/cargo-fframes.exe`, `.agents/skills/fframes-video`) — Rendering motion graphics 2D berbasis Rust/Skia/FFmpeg
+- [x] `whiteboard-animation-vi` (`letuandat131/whiteboard-animation-vi`, `tools/repos/whiteboard-animation-vi/.venv`) — Animasi 2D whiteboard CUDA + NVENC
 
 ### Layer C — AI Generative & Voice Studio (Terpasang — 100% Lokal RTX 3050 6 GB)
-- [x] `qwen3-tts-mcp` (`arifsoul/qwen3-tts-mcp`, `tools/repos/qwen3-tts-mcp/.venv`, `.agents/skills/qwen3-tts`) — TTS Bahasa Indonesia & voice cloning 0.6B (`D:\Project\animation\start-qwen3-tts.ps1`, endpoint `127.0.0.1:8000`)
-- [x] `voicestudio` (`debpalash/voicestudio`, `tools/repos/voicestudio/.venv`) — Studio pengolahan suara, dubbing & TTS lokal (`D:\Project\animation\start-voicestudio.ps1`, CLI `voicestudio` / `omnivoice-infer`)
-- [x] `ComfyUI` (`Comfy-Org/ComfyUI`, `tools/repos/ComfyUI/.venv`) — Workflow node-based gambar-ke-video `--lowvram` + `ComfyUI-Manager`, `ComfyUI-GGUF`, `ComfyUI-WanVideoWrapper` (`D:\Project\animation\start-comfyui.ps1`, UI `127.0.0.1:8188`)
-- [x] `Wan2.2` (`Wan-Video/Wan2.2`, dijalankan via `ComfyUI` + GGUF/TI2V-5B untuk 6 GB VRAM) — Jalankan `D:\Project\animation\tools\download-wan22-6gb.ps1` saat siap mengunduh bobot model lokal (~9–10 GB)
+- [x] `qwen3-tts-mcp` (`arifsoul/qwen3-tts-mcp`, `tools/repos/qwen3-tts-mcp/.venv`, `.agents/skills/qwen3-tts`) — TTS Bahasa Indonesia & voice cloning 0.6B
+- [x] `voicestudio` (`debpalash/voicestudio`, `tools/repos/voicestudio/.venv`) — Studio pengolahan suara, dubbing & TTS lokal (`k2-fsa/OmniVoice`)
+- [x] `ComfyUI` (`Comfy-Org/ComfyUI`, `tools/repos/ComfyUI/.venv`) — Workflow node-based gambar-ke-video `--lowvram`
+- [x] `Wan2.2` (`Wan-Video/Wan2.2`, dijalankan via `ComfyUI` + GGUF/TI2V-5B untuk 6 GB VRAM)
 
 ---
 
-## 5. Ringkasan 4 Fase Pipeline & 4 Gerbang Approval
+## 5. Fast Studio Pipeline (2 Gerbang ACC, Tanpa Double Render MP4)
 
-1. **Fase 1 — Ideasi & Audio:** `grill-me` + `storytelling-skills` + `humanizer` → `qwen3-tts-mcp` + `voicestudio` → **[APPROVAL 1: NASKAH & AUDIO]**
-2. **Fase 2 — Visualisasi Awal:** `scrapling` + `yt-dlp` + `cinematic-skills` + `fframes`/FFmpeg (Animatic) → **[APPROVAL 2: STORYBOARD]**
-3. **Fase 3 — Karakter & Aset:** `ComfyUI` + `Wan2.2` / `wrong-nebula/forma` + `CLI-Anything` → **[APPROVAL 3: KARAKTER STATIS]**
-4. **Fase 4 — Produksi & Penyatuan:** `whiteboard-animation-vi` / `open-3d-skills` / `Wan2.2`+`ComfyUI` + `cinematic-skills` → `fframes` + FFmpeg + `CLI-Anything` → **[APPROVAL 4: FINAL VIDEO]**
+- **Aturan Pemilihan Topik Otomatis:** Jika pengguna tidak memberikan topik spesifik, pilih ide segar (yang belum ada di `projects/`) dari **5 Niche Utama** di `AGENTS.md` (*Everyday Hidden Mechanics*, *Extreme Engineering*, *Engineering Disasters & True Stories*, *Local-Relatable Engineering*, atau *Extreme Physics / What-If*).
+
+1. **ACC 1 — Naskah & Pilihan Style (Teks Saja):**
+   - Riset cepat topik → tulis naskah 6 segmen (*Attention Trap*, bebas kotak teks bantu, bebas AI cliché) + usulkan 3–4 opsi *visual style* (jika user belum memilih).
+   - **Gerbang ACC 1:** User menyetujui naskah & memilih style (belum render suara).
+2. **ACC 2 — Audio VO & Storyboard 14 Keyframe (`studio_core`):**
+   - Tulis hanya 3 file unik proyek: `project.json`, `scene/world.js`, `scene/timeline.js`.
+   - Jalankan `studio_core/generate_vo.py`, `studio_core/build_captions.py`, dan `studio_core/capture_keyframes.py` (`1080x1920`, `~8s`).
+   - Lakukan **Self-Audit Pre-ACC-2** terhadap `storyboard_3d_contact_sheet.png` menggunakan checklist 10 poin di [`STUDIO_BRAIN.md`](./STUDIO_BRAIN.md) sebelum mengirim ke user (perbaiki & re-capture jika ada temuan).
+   - **Gerbang ACC 2:** User meninjau audio VO + `storyboard_3d_contact_sheet.png` (revisi visual hanya re-capture keyframe `~8s`; **tidak render draft animatic MP4** kecuali diminta).
+3. **Produksi Final — Render MP4 1x (`studio_core`):**
+   - Jalankan `studio_core/make_final_audio.py` (SFX prosedural + mastering `-14.0 LUFS`) dan `studio_core/render_final.py` (`1080x1920 @ 30fps`, `h264_nvenc` + JPEG pipe + auto `final_contact_sheet.png` + `ffprobe`/`ebur128`) → **Video Final Selesai**.
 
 ---
 

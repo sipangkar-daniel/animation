@@ -1,0 +1,20 @@
+{
+  "studio_root": "D:\\Project\\animation",
+  "three_vendor": "D:\\Project\\animation\\tools\\three-r169\\node_modules\\three",
+  "ref_voice_wav": "D:\\Project\\animation\\assets\\audio\\voice_base_saydudu_12s.wav",
+  "ref_voice_transcript": "D:\\Project\\animation\\assets\\audio\\voice_base_saydudu_transcript.txt",
+  "outro_wav": "D:\\Project\\animation\\assets\\audio\\outro_keprok_atuh.wav",
+  "playwright_browsers_path": "D:\\Project\\animation\\.cache\\ms-playwright",
+  "python_vo_whisper": "D:\\Project\\animation\\tools\\repos\\voicestudio\\.venv\\Scripts\\python.exe",
+  "python_render": "C:\\Users\\Daniel Sipangkar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "defaults": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "tts_speed": 1.06,
+    "breath_pause_sec": 0.18,
+    "outro_duration_sec": 5.56,
+    "no_helper_text_boxes": true
+  }
+}
