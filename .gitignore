@@ -1,0 +1,49 @@
+# Local portable binaries, caches, and cloned dependency repos
+.bin/
+.npm-global/
+.cache/
+.idea/
+.junie/
+tools/
+
+# Python, Node, and Rust build/runtime environments
+.venv/
+node_modules/
+target/
+__pycache__/
+*.pyc
+**/vendor/three/
+
+# Rendered media, raw voiceovers, fonts, and large binary weights
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.mpeg
+*.zip
+*.tar.gz
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.ttf
+
+# Per-frame image dumps & QA extracts
+frames_3d/
+frames/
+qa/
+qa_*.png
+
+# Keep personal animation projects local; only push projects/_template/
+projects/*
+!projects/_template/
+!projects/_template/**
+
+# Local secrets & environment files
+.env
+.env.local
+.env.*.local
