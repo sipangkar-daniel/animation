@@ -21,6 +21,8 @@ __pycache__/
 *.wav
 *.mp3
 *.mpeg
+!assets/audio/
+!assets/audio/**
 *.zip
 *.tar.gz
 *.safetensors
