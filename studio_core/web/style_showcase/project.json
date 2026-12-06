@@ -1,0 +1,8 @@
+{
+  "project_id": "style_showcase",
+  "title": "Studio Core WYSIWYG Style Showcase",
+  "total_duration_sec": 4.0,
+  "shots": [
+    { "id": "S01", "start_sec": 0.0, "end_sec": 4.0, "keyframe_sec": 1.5 }
+  ]
+}

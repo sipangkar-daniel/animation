@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { makePost } from '/post.js';
+import { applyStylePreset, applyStylePostFrame } from '/style_presets.js';
+import { auditFrame } from '/camera_rig.js';
 
 function defaultUpdateCaptions(t, captionsData, captionEl) {
   if (!captionsData || !captionsData.cues || !captionEl) return;
@@ -38,6 +40,7 @@ async function init() {
   const quality = params.get('quality') || 'high';
   const fast = quality === 'fast';
   const isRecord = params.get('record') === '1';
+  const noCaptions = params.get('nocaptions') === '1';
   const startT = parseFloat(params.get('t') || '0') || 0;
 
   let projectMeta = {};
@@ -97,6 +100,11 @@ async function init() {
     msaa: fast ? 0 : 4,
   });
 
+  const stylePreset = params.get('style') || projectMeta.style_preset || null;
+  if (stylePreset) {
+    applyStylePreset(stylePreset, scene, renderer, post, world);
+  }
+
   const outroMainEl = document.getElementById('outro-main');
   const outroSubEl = document.getElementById('outro-sub');
   if (projectMeta.outro_title && outroMainEl) outroMainEl.textContent = projectMeta.outro_title;
@@ -111,14 +119,23 @@ async function init() {
   const captionFn = timelineMod.updateCaptions || defaultUpdateCaptions;
   const totalSec = Number(projectMeta.total_duration_sec || timelineMod.TOTAL_SEC || 82.0);
 
+  let lastTime = 0;
+
   function renderAtTime(t) {
+    lastTime = t;
     applyTimeline(t, world, camera, post, dom, projectMeta);
-    captionFn(t, captionsData, dom.captionLine);
+    if (stylePreset) applyStylePostFrame(stylePreset, scene, post, t, projectMeta);
+    if (noCaptions && dom.captionLine) {
+      dom.captionLine.innerHTML = '';
+    } else {
+      captionFn(t, captionsData, dom.captionLine);
+    }
     post.composer.render();
   }
 
   window.__setTime = (t) => renderAtTime(t);
   window.__recordFrame = (t) => renderAtTime(t);
+  window.__auditFrame = () => auditFrame(scene, camera, world, lastTime);
 
   window.addEventListener('resize', () => {
     const nw = window.innerWidth;

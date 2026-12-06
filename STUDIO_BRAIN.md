@@ -6,13 +6,13 @@ Dokumen ini adalah **memori permanen kualitas produksi** yang merangkum seluruh 
 
 ## 1. Protokol Wajib: Self-Audit & Self-Learning
 
-1. **Baca sebelum membangun scene:** Sebelum menulis `scene/world.js` dan `scene/timeline.js`, jadikan **10 Hukum Kualitas (R1–R10)** di bawah ini sebagai spesifikasi desain keras.
-2. **Gerbang Self-Audit Pre-ACC-2 (Wajib sebelum dikirim ke user):**
-   - Setelah menjalankan `studio_core/capture_keyframes.py`, **wajib** inspeksi `02_storyboard_animatic/storyboard_3d_contact_sheet.png` (dan frame detail jika perlu) memakai `read_file`.
-   - Cocokkan seluruh panel terhadap **Checklist Audit Mandiri 10 Poin** (§3).
-   - Jika ada **1 saja** item gagal (teks bantu melayang, background kosong, mekanisme abstrak, karakter kaku, objek melayang, atau *clipping*), **perbaiki langsung dan re-capture keyframe (~8 detik)** sebelum menyajikan *ACC 2* kepada pengguna.
-3. **Aturan Belajar Mandiri (Self-Learning):**
-   - Setiap kali pengguna memberi koreksi visual, audio, atau alur cerita baru pada proyek mendatang, segera catat pelajarannya ke **§4 Log Histori Pelajaran** dan perbarui hukum terkait di file ini agar tidak pernah terulang lagi.
+1. **Prefabs-First sebelum coding:** Sebelum menulis `scene/world.js` dan `scene/timeline.js`, impor rig standar dari `/prefabs_human.js`, `/prefabs_env.js`, dan `/camera_rig.js`, lalu ikuti **R1–R10** sebagai spesifikasi keras.
+2. **Gerbang Self-Audit Pre-ACC-2 (Anti-Looping, Maks 2 Pass):**
+   - Jalankan `studio_core/capture_keyframes.py` dan baca **output numerik `AUDIT WARN`** di terminal lebih dulu.
+   - Inspeksi **hanya 2 gambar ringkasan** dengan `read_file`: `storyboard_3d_contact_sheet.png` + `hero_closeup_sheet.png` (2x2 detail resolusi tinggi) — **dilarang** membuka banyak PNG satuan agar hemat token.
+   - Jika ada item §3 gagal, perbaiki terarah dan re-capture parsial via `--shots S01,S04` (~2 detik). **Batas keras maks 2 pass perbaikan** sebelum ACC 2; jika ada hal minor tersisa setelah pass 2, tampilkan transparan ke user untuk arahan.
+3. **Aturan Belajar Mandiri (Sekali di Akhir Proyek, < 120 Baris):**
+   - Perbarui **§4 Log Histori Pelajaran** **maksimal 1 kali setelah proyek selesai/ACC Final** (jangan di tengah *loop* revisi). Ringkas baris lama bila file mendekati 120 baris.
 
 ---
 
@@ -72,7 +72,7 @@ Dokumen ini adalah **memori permanen kualitas produksi** yang merangkum seluruh 
 ### R10 — Disiplin 2 Gerbang ACC, Pilihan Style di ACC 1 & Outro Wajib
 - ❌ **Anti-Pattern:** Langsung merender suara atau MP4 sebelum naskah & style dipilih, merender draft MP4 animatic berulang yang boros waktu & token, atau lupa *outro* khas channel.
 - ✅ **Standar Wajib:**
-  - **ACC 1 (Teks Saja):** Sajikan riset singkat, naskah *Attention Trap* 6 segmen + sisipan sains, dan **3–4 opsi Visual Style** (beserta rekomendasi utama jika user belum memilih).
+  - **ACC 1 (Naskah + Contoh Visual WYSIWYG):** Sajikan riset singkat, naskah *Attention Trap* 6 segmen + sisipan sains, dan **3–4 opsi Visual Style** beserta **pratinjau visual WYSIWYG asli** yang dirender langsung lewat `studio_core/render_style_previews.py` (`style_presets.js`). **Dilarang** memakai *mockup* `image-generator` eksternal agar pratinjau ACC 1 sama persis dengan *storyboard* ACC 2 dan MP4 final.
   - **ACC 2 (VO + Storyboard 14 Panel):** Revisi visual cukup ubah scene dan re-capture `storyboard_3d_contact_sheet.png` (~8 detik); **dilarang render draft MP4** kecuali diminta eksplisit.
   - **Outro Wajib:** Setiap video ditutup jeda napas `~0.18s` + `assets/audio/outro_keprok_atuh.wav` (`5.56s`) + animasi tepuk tangan audiens dan tipografi kinetik `"KEPROK ATUH!"`.
 
@@ -103,3 +103,5 @@ Sebelum menampilkan `storyboard_3d_contact_sheet.png` ke pengguna, pastikan **se
 | `#03_tiang_pancang` | Belum menawarkan opsi style di awal; gedung tampak transparan; tanah berpola lingkaran; tangan tokoh terputus dari badan (*AI slop*); minta animasi 3D sejati | Kurang gerbang pilihan style, *material transparency* salah, tekstur prosedural primitif, anatomi 3D belum terhubung | **R2, R4, R5, R10** |
 | `#09_rp_flip` | Teks bantu mengambang menutupi scene; bagian atas kapal terlihat mengambang di atas air (S05/S12); air bawah laut kurang kontras dengan atas air (S05/S10/S12); double render MP4 memboroskan waktu & token | *Helper sprite text*, *camera-horizon parallax* tanpa garis buih `y=0` & langit gelap, alur 3 gerbang | **R3, R8, R9, R10** |
 | `#10_rahasia_rem_lift` | Tekstur orang & gedung terlalu polos (*flat*); frame 3 & 13 background masih kosong; frame 7–10 komponen rem/governor tidak jelas wujudnya bagi orang awam; mobil tumpang tindih / *handrail* memotong bahu | Kurang IBL `RoomEnvironment` & detail wajah/pakaian, eksterior tanpa lingkungan kota/taman, *close-up* mekanik di *dark void* | **R4, R5, R6, R7** |
+| `#11_rahasia_pintu_pesawat` | User kecewa karena pratinjau style AI (`image-generator`) di ACC 1 jauh berbeda dari hasil storyboard Three.js di ACC 2; lalu di review final frame 1 langit/awan polos kurang kontras, frame 2/3/5 tokoh tampak bengong seperti NPC, dan frame 4 tangan tidak menempel ke tuas | Memakai gambar AI eksternal alih-alih pratinjau WYSIWYG `studio_core`, *sky* datar tanpa gunung/bayangan/jejak angin, tokoh kaku tanpa *torso tilt*/ekspresi/lirik mata, dan animasi lengan FK tanpa *2-bone IK* ke tuas | **R2, R4, R5, R10 — WYSIWYG `style_presets.js`, awan dua-nada + bayangan + *contrail*, *expression rig* (`torsoPivot` + alis/mata/mulut), & 2-bone IK ke properti** |
+| `#12_bandul_raksasa_gedung` | Kontur kaku & latar kota/kantor/komparasi terasa sepi pada versi awal sebelum beralih ke PBR/IBL | Kurang kepadatan gedung/properti di luar jendela, ring gunung antar-zona bocor ke kamera zona lain, serta *material* tanpa *bump map* halus | **R4, R5, R6, R9 — PBR/IBL + *lighting* cuaca dinamis, *bump map* permukaan logam las, bahu torso halus, serta isolasi visibilitas zona agar gunung latar tidak menutup kamera lain** |
